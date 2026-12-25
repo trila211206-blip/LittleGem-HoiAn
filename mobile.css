@@ -1,0 +1,51 @@
+/* Small screens first. Loaded only below 1024 CSS pixels. */
+:root {
+  --lg-edge: 12px;
+  --lg-target: 44px;
+  --lg-panel: 100vw;
+}
+html { -webkit-text-size-adjust: 100%; }
+main img:not([class]), main video:not([class]) { max-inline-size: 100%; }
+main :where(p, h1, h2, h3), .reservation-help, footer a {
+  overflow-wrap: anywhere;
+}
+#reservation-panel {
+  box-sizing: border-box;
+  max-inline-size: var(--lg-panel);
+  max-block-size: 100vh;
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: var(--lg-target);
+  padding-bottom: max(var(--lg-edge), env(safe-area-inset-bottom));
+}
+#reservation-panel :is(input,select), footer input[type=email] {
+  font-size: max(16px,1rem);
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+#reservation-panel :is(.reservation-submit,.reservation-date-trigger,select),
+footer input[type=email] { min-block-size: var(--lg-target); }
+#reservation-panel .reservation-counter button, .hero-video-control {
+  min-inline-size: var(--lg-target);
+  min-block-size: var(--lg-target);
+  touch-action: manipulation;
+}
+#reservation-panel .reservation-calendar {
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--lg-edge));
+}
+.lg-whatsapp {
+  right: max(var(--lg-edge),env(safe-area-inset-right)) !important;
+  bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+}
+body:has(#reservation-panel[aria-hidden="false"]) .lg-whatsapp { display:none; }
+@media (min-width: 390px) {
+  :root { --lg-edge: 16px; }
+}
+@media (min-width: 600px) {
+  :root { --lg-edge: 20px; --lg-panel: min(100vw, 520px); }
+}
+@media (min-width: 768px) {
+  :root { --lg-edge: 24px; --lg-panel: min(100vw, 560px); }
+}

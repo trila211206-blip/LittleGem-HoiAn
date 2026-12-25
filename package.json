@@ -1,0 +1,17 @@
+{
+  "name": "little-gem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js && node verify.mjs",
+    "dev": "node open.mjs",
+    "test": "node --test test.js"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "serve": "^14.2.4",
+    "cheerio": "^1.1.2",
+    "html-react-parser": "^5.2.0"
+  }
+}

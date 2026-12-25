@@ -1,0 +1,45 @@
+name: Little Gem Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Prepare static files for the project path
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          base = '/LittleGem-HoiAn'
+          for p in Path('dist').rglob('*'):
+              if p.suffix not in ('.html', '.css', '.xml', '.txt'):
+                  continue
+              s = p.read_text()
+              s = re.sub(r'''((?:href|src|srcSet|imageSrcSet)(?:=|":)"|, |url(["']?)/(?!/)''', lambda m: m[1]+base+'/', s)
+              s = s.replace('https://littlegem.com.vn/', 'https://trila211206-blip.github.io'+base+'/')
+              if p.suffix == '.html' and 'name="robots"' not in s:
+                  s = s.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
+              p.write_text(s)
+          assert 'src="/LittleGem-HoiAn/app.js"' in Path('dist/vi/index.html').read_text()
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

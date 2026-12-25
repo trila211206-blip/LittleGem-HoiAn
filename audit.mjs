@@ -8,7 +8,15 @@ for(const p of pages){
  const $=load(fs.readFileSync(file,'utf8'))
  if(fs.existsSync('../StaticGem/'+file)){
  const old=load(fs.readFileSync('../StaticGem/'+file,'utf8'))
- assert.equal($('#app').text(),old('#app').text(),p.path)
+ // Additional slides add whitespace and original counters use zero padding.
+ const bodyText=doc=>{
+  const copy=doc('#app').clone()
+  copy.find('.room-page-count,.venue-slider-count').each((_,el)=>{
+   doc(el).text(doc(el).text().replace(/\b0(?=\d\b)/g,''))
+  })
+  return copy.text().replace(/\s+/g,' ').trim()
+ }
+ assert.equal(bodyText($),bodyText(old),p.path)
  }
  const url=$('link[rel=canonical]').attr('href')
  assert.equal(url,'https://littlegem.com.vn'+p.path)

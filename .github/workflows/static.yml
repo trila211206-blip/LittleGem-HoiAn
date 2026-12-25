@@ -31,7 +31,7 @@ jobs:
               if p.suffix not in ('.html', '.css', '.xml', '.txt'):
                   continue
               s = p.read_text()
-              s = re.sub(r'''((?:href|src|srcSet|imageSrcSet)(?:=|":)"|, |url(["']?)/(?!/)''', lambda m: m[1]+base+'/', s)
+              s = re.sub(r'''((?:href|src|srcSet|imageSrcSet)(?:=|":)"|, |url[(]["']?)/(?!/)''', lambda m: m[1]+base+'/', s)
               s = s.replace('https://littlegem.com.vn/', 'https://trila211206-blip.github.io'+base+'/')
               if p.suffix == '.html' and 'name="robots"' not in s:
                   s = s.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
